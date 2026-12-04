@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <title>Pet Salon | Registration</title>
+
+    <style>
+        body {
+            background-color: #f8f5ef;
+            font-family: Arial, sans-serif;
+            color: #45483f;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: #ffffff;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: #71816b;
+        }
+
+        .nav-link {
+            color: #555b50;
+            margin-left: 12px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #b77d83;
+        }
+
+        /* Main section */
+        .container {
+            max-width: 850px;
+            margin-top: 65px;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .welcome h1 {
+            color: #71816b;
+            font-size: 38px;
+            font-weight: bold;
+        }
+
+        .welcome p {
+            color: #85877e;
+            font-size: 16px;
+        }
+
+        /* Registered pets card */
+        .pet-card {
+            background-color: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            border-top: 5px solid #c99a9e;
+        }
+
+        .pet-card h2 {
+            color: #71816b;
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* Pet list */
+        #petNames ol {
+            padding-left: 25px;
+            margin-bottom: 0;
+        }
+
+        #petNames li {
+            background-color: #f8f5ef;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            font-size: 17px;
+        }
+
+        #petNames li::marker {
+            color: #b77d83;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            color: #92958a;
+            margin-top: 65px;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="index.html">
+                Pet Salon
+            </a>
+
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="about.html">About Us</a>
+                <a class="nav-link" href="service.html">Services</a>
+                <a class="nav-link active" href="registration.html">Registration</a>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <div class="welcome">
+            <h1>Welcome to Our Pet Family!</h1>
+            <p>A little love, care, and pampering for every furry friend.</p>
+        </div>
+
+        <!-- Registered Pets -->
+        <section class="pet-card">
+
+            <h2>Registered Pets</h2>
+
+            <div id="petNames"></div>
+
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        Made with love for our four-legged friends.
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="registration.js"></script>
+
+</body>
+</html>
