@@ -1,5 +1,4 @@
-
-// Create three pet objects
+// Part 1: Create three pet objects using object literals
 
 const pet1 = {
     name: "Walter",
@@ -26,19 +25,38 @@ const pet3 = {
 };
 
 
-// Function to display pet names
+// Part 2: Create an object constructor
+
+function Pet(name, age, breed, gender, service) {
+    this.name = name;
+    this.age = age;
+    this.breed = breed;
+    this.gender = gender;
+    this.service = service;
+}
+
+
+// Create three more pets using the constructor
+
+const pet4 = new Pet("Bella", 3, "Golden Retriever", "Female", "Bath and Brush");
+const pet5 = new Pet("Max", 6, "Beagle", "Male", "Nail Trim");
+const pet6 = new Pet("Luna", 1, "Siamese", "Female", "Cat Grooming");
+
+
+// Display the registered pets on registration.html
 
 function displayPets() {
     const petNames = document.getElementById("petNames");
 
-    petNames.innerHTML = `
-        <ol>
-            <li>${pet1.name}</li>
-            <li>${pet2.name}</li>
-            <li>${pet3.name}</li>
-        </ol>
-    `;
-}
+    const pets = [pet1, pet2, pet3, pet4, pet5, pet6];
 
-// Call the function
-displayPets();
+    let list = "<ol>";
+
+    pets.forEach(function(pet) {
+        list += "<li>" + pet.name + "</li>";
+    });
+
+    list += "</ol>";
+
+    petNames.innerHTML = list;
+}

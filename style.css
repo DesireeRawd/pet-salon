@@ -1,0 +1,124 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff8f2;
+    color: #3f3530;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 7%;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(60, 40, 30, 0.08);
+}
+
+.brand {
+    color: #754c3b;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+}
+
+.nav-links a {
+    color: #5b514b;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: #bd806c;
+}
+
+.container {
+    width: min(900px, 88%);
+    margin: 55px auto;
+}
+
+.hero {
+    padding: 35px;
+    margin-bottom: 25px;
+    border-radius: 16px;
+    background: #f4ded5;
+}
+
+.eyebrow {
+    color: #966451;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+ .salon-photo {
+    display: block;
+    width: 100%;
+    max-height: 340px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    margin: 8px 0 12px;
+    color: #674536;
+    font-size: 38px;
+}
+
+h2 {
+    margin-top: 0;
+    color: #754c3b;
+}
+
+.hero p:last-child,
+.info-card p {
+    line-height: 1.7;
+}
+
+.info-card {
+    padding: 30px 35px;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 5px 20px rgba(60, 40, 30, 0.08);
+}
+
+#petNames li {
+    padding: 8px 0;
+    border-bottom: 1px solid #f0e5df;
+}
+
+footer {
+    padding: 22px;
+    color: #79675d;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .container {
+        margin: 30px auto;
+    }
+
+    .hero,
+    .info-card {
+        padding: 24px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+}
