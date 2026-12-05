@@ -4,20 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Happy Paws | Pet Registration</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <!-- Navigation -->
     <nav class="navbar">
-        <a class="brand" href="index.html">
-            Happy Paws Pet Salon
-        </a>
-
+        <a class="brand" href="index.html">Happy Paws Pet Salon</a>
         <div class="nav-links">
             <a href="index.html">About Us</a>
             <a href="registration.html">Registration</a>
@@ -27,108 +20,63 @@
 
     <main class="container">
 
-        <!-- Welcome Section -->
-        <section class="hero registration-hero">
+        <section class="hero">
+            <p class="eyebrow">A little love for every paw</p>
+            <h1>Register Your Pet 🐾</h1>
+            <p>We can't wait to meet your furry friend!
+            Fill out a registration form to get started.</p>
 
-            <p class="eyebrow">A little love for every paw 🐾</p>
-
-            <h1>Let's Get Your Pet Registered!</h1>
-
-            <p>
-                We are so excited to meet your furry friend!
-                Tell us a little about your pet and the services
-                you're interested in.
-            </p>
-
-            <button
-                type="button"
-                class="register-btn"
-                id="openForm">
+            <button type="button" class="register-btn"
+                onclick="toggleForm()">
                 Register Your Pet
             </button>
-
         </section>
 
-        <!-- Registration Form -->
-        <section class="info-card registration-card"
-                 id="registrationForm"
-                 hidden>
+        <section class="info-card" id="registrationForm"
+            style="display: none;">
 
             <h2>Pet Information 🐶</h2>
 
-            <p class="form-intro">
-                First, let's get to know your furry friend!
-            </p>
+            <form id="petForm">
 
-            <form id="petForm"
-                  action="https://formspree.io/f/YOUR_FORM_ID"
-                  method="POST">
+                <label>Pet's Name</label>
+                <input type="text" name="petName"
+                    placeholder="Enter pet's name" required>
 
-                <input type="hidden"
-                       name="_subject"
-                       value="New Happy Paws Pet Registration">
-
-                <!-- Pet Details -->
-
-                <label for="petName">Pet's Name *</label>
-                <input
-                    type="text"
-                    id="petName"
-                    name="Pet Name"
-                    placeholder="Enter your pet's name"
-                    required>
-
-                <label for="petType">Type of Pet *</label>
-                <select id="petType" name="Pet Type" required>
+                <label>Pet Type</label>
+                <select name="petType" required>
                     <option value="">Select pet type</option>
-                    <option value="Dog">Dog</option>
-                    <option value="Cat">Cat</option>
-                    <option value="Other">Other</option>
+                    <option>Dog</option>
+                    <option>Cat</option>
+                    <option>Other</option>
                 </select>
 
-                <label for="breed">Breed</label>
-                <input
-                    type="text"
-                    id="breed"
-                    name="Breed"
+                <label>Breed</label>
+                <input type="text" name="breed"
                     placeholder="Enter breed">
 
-                <label for="age">Pet's Age</label>
-                <input
-                    type="number"
-                    id="age"
-                    name="Pet Age"
-                    min="0"
-                    max="100"
-                    placeholder="Enter age">
+                <label>Pet's Age</label>
+                <input type="number" name="age"
+                    min="0" max="100" placeholder="Age">
 
-                <label for="service">Service Requested *</label>
-                <select id="service" name="Requested Service" required>
-                    <option value="">Choose a service</option>
-                    <option value="Full Grooming">Full Grooming</option>
-                    <option value="Bath and Brush">Bath & Brush</option>
-                    <option value="Haircut">Haircut</option>
-                    <option value="Nail Trimming">Nail Trimming</option>
-                    <option value="Other">Other</option>
+                <h2>Choose Your Service</h2>
+
+                <label>Service Requested</label>
+                <select name="service" required>
+                    <option value="">Select a service</option>
+                    <option>Full Grooming</option>
+                    <option>Bath & Brush</option>
+                    <option>Haircut</option>
+                    <option>Nail Trimming</option>
+                    <option>Other</option>
                 </select>
 
-                <label for="appointmentDate">
-                    Preferred Appointment Date *
-                </label>
-                <input
-                    type="date"
-                    id="appointmentDate"
-                    name="Preferred Date"
-                    required>
+                <label>Preferred Appointment Date</label>
+                <input type="date" name="appointmentDate" required>
 
-                <label for="appointmentTime">
-                    Preferred Appointment Time *
-                </label>
-                <select
-                    id="appointmentTime"
-                    name="Preferred Time"
-                    required>
-                    <option value="">Choose a time</option>
+                <label>Preferred Appointment Time</label>
+                <select name="appointmentTime" required>
+                    <option value="">Select a time</option>
                     <option>9:00 AM</option>
                     <option>10:00 AM</option>
                     <option>11:00 AM</option>
@@ -140,99 +88,68 @@
                     <option>5:00 PM</option>
                 </select>
 
-                <label for="petNotes">
-                    Special Care or Requests
-                </label>
-                <textarea
-                    id="petNotes"
-                    name="Pet Notes"
-                    rows="4"
-                    placeholder="Allergies, sensitivities, special care, or anything we should know..."></textarea>
+                <h2>Owner Information</h2>
 
-                <!-- Owner Details -->
+                <label>Owner's Name</label>
+                <input type="text" name="ownerName"
+                    placeholder="Full name" required>
 
-                <h2 class="owner-heading">
-                    Owner Information 🤎
-                </h2>
+                <label>Email Address</label>
+                <input type="email" name="email"
+                    placeholder="Email address" required>
 
-                <label for="ownerName">Your Name *</label>
-                <input
-                    type="text"
-                    id="ownerName"
-                    name="Owner Name"
-                    placeholder="Enter your full name"
-                    required>
+                <label>Phone Number</label>
+                <input type="tel" name="phone"
+                    placeholder="Phone number" required>
 
-                <label for="email">Email Address *</label>
-                <input
-                    type="email"
-                    id="email"
-                    name="Email"
-                    placeholder="Enter your email"
-                    required>
+                <label>Special Requests or Notes</label>
+                <textarea name="notes"
+                    placeholder="Tell us anything we should know about your pet..."
+                    rows="4"></textarea>
 
-                <label for="phone">Phone Number *</label>
-                <input
-                    type="tel"
-                    id="phone"
-                    name="Phone Number"
-                    placeholder="Enter your phone number"
-                    required>
-
-                <p class="privacy-note">
-                    Your information is used to process your
-                    registration and appointment request.
-                    It will not be displayed publicly.
-                </p>
-
-                <button
-                    type="submit"
-                    class="register-btn"
-                    id="submitButton">
-                    Submit Registration 🐾
+                <button type="submit" class="register-btn">
+                    Submit Registration
                 </button>
 
-                <button
-                    type="button"
-                    class="cancel-btn"
-                    id="cancelForm">
+                <button type="button" class="cancel-btn"
+                    onclick="toggleForm()">
                     Cancel
                 </button>
 
             </form>
 
-            <p id="successMessage"
-               class="success-message"
-               role="status"
-               aria-live="polite">
-            </p>
+            <p id="successMessage"></p>
 
-            <p id="errorMessage"
-               class="error-message"
-               role="alert">
-            </p>
-
-        </section>
-
-        <!-- Closing Message -->
-        <section class="registration-footer">
-            <h2>Every Paw Deserves a Little Pampering!</h2>
-            <p>
-                Thank you for choosing Happy Paws Pet Salon.
-                We look forward to meeting you and your furry family!
-            </p>
         </section>
 
     </main>
 
     <footer>
-        <p>
-            &copy; 2026 Happy Paws Pet Salon.
-            All rights reserved.
-        </p>
+        <p>&copy; 2026 Happy Paws Pet Salon. All rights reserved.</p>
     </footer>
 
-    <script src="registration.js"></script>
+    <script>
+        function toggleForm() {
+            const form = document.getElementById("registrationForm");
+
+            if (form.style.display === "none") {
+                form.style.display = "block";
+            } else {
+                form.style.display = "none";
+            }
+        }
+
+        document.getElementById("petForm").addEventListener("submit",
+            function(event) {
+                event.preventDefault();
+
+                document.getElementById("successMessage").textContent =
+                    "Thank you for registering! We look forward to meeting your furry friend! 🐾";
+
+                this.reset();
+            });
+    </script>
 
 </body>
 </html>
+
