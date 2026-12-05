@@ -1,62 +1,80 @@
-// Part 1: Create three pet objects using object literals
 
-const pet1 = {
-    name: "Walter",
-    age: 4,
-    gender: "Male",
-    service: "Dog Visit",
-    breed: "Labrador"
-};
+const openForm = document.getElementById("openForm");
+const cancelForm = document.getElementById("cancelForm");
+const registrationForm = document.getElementById("registrationForm");
+const petForm = document.getElementById("petForm");
 
-const pet2 = {
-    name: "Tato",
-    age: 2,
-    gender: "Female",
-    service: "Cat Visit",
-    breed: "Tabby"
-};
+const successMessage = document.getElementById("successMessage");
+const errorMessage = document.getElementById("errorMessage");
+const submitButton = document.getElementById("submitButton");
+const appointmentDate = document.getElementById("appointmentDate");
 
-const pet3 = {
-    name: "Rocky",
-    age: 5,
-    gender: "Male",
-    service: "Dog Visit",
-    breed: "German Shepherd"
-};
+// Open registration form
+openForm.addEventListener("click", function () {
+    registrationForm.hidden = false;
 
-
-// Part 2: Create an object constructor
-
-function Pet(name, age, breed, gender, service) {
-    this.name = name;
-    this.age = age;
-    this.breed = breed;
-    this.gender = gender;
-    this.service = service;
-}
-
-
-// Create three more pets using the constructor
-
-const pet4 = new Pet("Bella", 3, "Golden Retriever", "Female", "Bath and Brush");
-const pet5 = new Pet("Max", 6, "Beagle", "Male", "Nail Trim");
-const pet6 = new Pet("Luna", 1, "Siamese", "Female", "Cat Grooming");
-
-
-// Display the registered pets on registration.html
-
-function displayPets() {
-    const petNames = document.getElementById("petNames");
-
-    const pets = [pet1, pet2, pet3, pet4, pet5, pet6];
-
-    let list = "<ol>";
-
-    pets.forEach(function(pet) {
-        list += "<li>" + pet.name + "</li>";
+    registrationForm.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
     });
+});
 
-    list += "</ol>";
+// Close registration form
+cancelForm.addEventListener("click", function () {
+    registrationForm.hidden = true;
+    successMessage.textContent = "";
+    errorMessage.textContent = "";
+});
 
-    petNames.innerHTML = list;
+// Prevent selecting a date in the past
+function getLocalDate() {
+    const today = new Date();
+
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
 }
+
+appointmentDate.min = getLocalDate();
+
+// Submit and save registration
+petForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    successMessage.textContent = "";
+    errorMessage.textContent = "";
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+    try {
+        const response = await fetch(petForm.action, {
+            method: "POST",
+            body: new FormData(petForm),
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        if (response.ok) {
+            petForm.reset();
+
+            successMessage.textContent =
+                "Thank you! Your pet's registration has been received. We can't wait to see you! 🐾";
+
+            appointmentDate.min = getLocalDate();
+
+        } else {
+            throw new Error("Registration could not be submitted.");
+        }
+
+    } catch (error) {
+        errorMessage.textContent =
+            "Something went wrong. Please try again or contact us directly.";
+    }
+
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Registration 🐾";
+});
